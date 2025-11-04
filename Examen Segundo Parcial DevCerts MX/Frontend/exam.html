@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>DevCerts MX — Examen</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+<header id="appHeader"></header>
+<main>
+  <h1 id="examTitle">Examen — JS/Node Certification</h1>
+  <div class="card" id="examInfo"></div>
+  <div id="examRoot" class="section"></div>
+</main>
+<footer id="appFooter"></footer>
+
+<script src="./js/api.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/exam-page.js"></script>
+<script>
+  document.getElementById("appHeader").innerHTML = buildHeader("certs");
+  document.getElementById("appFooter").innerHTML = buildFooter();
+  renderUserPill();
+
+  // Arranque del examen: valida sesión/pago, trae config y preguntas
+  bootExamPage();
+</script>
+</body>
+</html>

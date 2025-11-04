@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>DevCerts MX — Nosotros</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header id="appHeader"></header>
+
+  <main>
+    <section class="section team-section">
+      <h1>Avalado por Expertos</h1>
+      <p class="intro-text">
+        <strong>DevCerts MX</strong> es el resultado del compromiso de un equipo de
+        <strong>Arquitectos de Software y Evaluadores Senior</strong> dedicados a establecer el
+        estándar de calidad en la certificación de habilidades de programación web.
+      </p>
+
+      <div class="logo-statement">
+        <img src="./assets/logo.png" alt="Logo de DevCerts MX" class="main-logo">
+        <p>
+          Nuestro proceso asegura <strong>integridad técnica</strong> y la
+          <strong>validez</strong> de cada certificado emitido.
+        </p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section class="section team-section">
+      <h2>Nuestro Comité de Certificación</h2>
+
+      <div class="grid team-grid">
+        <div class="card team-member">
+          <img src="./assets/jesus.jpeg" alt="foto jesus" class="profile-photo">
+          <h3>Juan Jesús Vázquez</h3>
+          <p class="role badge">Arquitectura Back-end & Seguridad</p>
+          <p>
+            Especialista en Node.js. Garantiza que toda la lógica de validación, scoring y la
+            generación del PDF se ejecute de forma segura en el servidor.
+          </p>
+        </div>
+
+        <div class="card team-member">
+          <img src="./assets/arturo.jpeg" alt="foto arturo" class="profile-photo">
+          <h3>José Arturo Picazo</h3>
+          <p class="role badge">Metodología de Evaluación y Exámenes</p>
+          <p>
+            Diseñador de la estructura del examen. Valida la
+            <strong>aleatoriedad (8 de 16 preguntas)</strong> y la pertinencia de los temas evaluados
+            en cada certificación.
+          </p>
+        </div>
+
+        <div class="card team-member">
+          <img src="./assets/luis.jpg" alt="foto luis" class="profile-photo">
+          <h3>Luis Fernando Barragán</h3>
+          <p class="role badge">Estándares Front-end y UX</p>
+          <p>
+            Asegura que la interfaz cumple con los estándares de
+            <strong>HTML/CSS/JS puro</strong>. Su experiencia avala la integridad del proceso de
+            usuario y manejo de <em>tokens</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="appFooter"></footer>
+
+  <!-- Carga de scripts (orden correcto) -->
+  <script src="./js/ui.js"></script>
+  <script src="./js/auth.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Insertar header y footer dinámicos
+      document.getElementById("appHeader").innerHTML = buildHeader("about");
+      document.getElementById("appFooter").innerHTML = buildFooter();
+
+      // Mostrar usuario actual en la parte superior derecha
+      renderUserPill();
+    });
+  </script>
+</body>
+</html>

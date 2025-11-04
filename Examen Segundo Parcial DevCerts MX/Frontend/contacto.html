@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>DevCerts MX — Contacto</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+<header id="appHeader"></header>
+<main>
+  <h1>Contacto</h1>
+  <div class="card">
+    <div style="display:grid; gap:10px; grid-template-columns: 1fr 1fr;">
+      <input id="cName" placeholder="Nombre completo">
+      <input id="cEmail" placeholder="Correo electrónico">
+    </div>
+    <textarea id="cMsg" rows="5" placeholder="Escribe tu pregunta o duda" style="width:100%; margin-top:10px;"></textarea>
+    <button class="btn" id="btnSend">Enviar</button>
+  </div>
+</main>
+<footer id="appFooter"></footer>
+
+<script src="./js/api.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/ui.js"></script>
+<script>
+  document.getElementById("appHeader").innerHTML = buildHeader("contact");
+  document.getElementById("appFooter").innerHTML = buildFooter();
+  renderUserPill();
+
+  document.getElementById("btnSend").addEventListener("click", async () => {
+    const name = document.getElementById("cName").value.trim();
+    const email = document.getElementById("cEmail").value.trim();
+    const message = document.getElementById("cMsg").value.trim();
+    const r = await apiContact({ name, email, message });
+    if (r.ok) Swal.fire("Mensaje Enviado", "Gracias por contactarnos", "success");
+    else Swal.fire("Error", r.message || "No se pudo enviar", "error");
+  });
+</script>
+</body>
+</html>

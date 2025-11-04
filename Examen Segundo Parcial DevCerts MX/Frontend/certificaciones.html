@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>DevCerts MX — Certificaciones</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+<header id="appHeader"></header>
+<main>
+  <h1>Certificaciones</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>JS/Node Certification (Activa)</h3>
+      <p>Demuestra dominio de JavaScript y Node.js en APIs y middlewares</p>
+      <p>Valida tus competencias profesionales
+        Demuestra tu dominio en la creación de APIs REST, manejo de Express y comprensión de los protocolos HTTP.
+
+        Reconocimiento en la industria
+        Obtén una constancia digital respaldada por un estándar de desarrollo moderno y alineado con prácticas reales del sector.
+
+        Mejora tus oportunidades laborales
+        Una certificación técnica puede fortalecer tu portafolio y distinguirte frente a reclutadores y empresas tecnológicas.</p>
+      <p><strong>Puntuación mínima:</strong> 6/8</p>
+      <p><strong>Tiempo:</strong> 10 min</p>
+      <p><strong>Costo:</strong> $499 MXN</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" id="btnPay">Pagar</button>
+        <a class="btn" id="btnStartLink" href="exam.html" style="text-decoration:none;">Iniciar examen</a>
+      </div>
+      <div id="examRoot" class="section"></div>
+    </div>
+
+    <div class="card">
+      <h3>Python Dev (Próximamente)</h3>
+      <p>Disponible a partir del <strong>15/12/2025</strong>. Incluye POO, typing, FastAPI.</p>
+      <p>Valida tus competencias profesionales en Python moderno. Domina los principios de POO, el tipado con typing y las mejores prácticas del ecosistema. Demuestra tu dominio en la creación de APIs REST con FastAPI, usando Pydantic para validación, routers y middlewares, además de buenas prácticas de manejo de dependencias y entornos virtuales.
+          Reconocimiento en la industria por un enfoque orientado a la calidad del código, pruebas con pytest y documentación automática. Mejora tus oportunidades laborales reforzando tu perfil con habilidades demandadas en backend Python y microservicios.</p>
+      <button class="btn" disabled>Pagar</button>
+      <button class="btn" disabled>Iniciar examen</button>
+    </div>
+
+    <div class="card">
+      <h3>Java Fundamentals (Próximamente)</h3>
+      <p>Disponible a partir del <strong>22/01/2026</strong>. Streams, colecciones, JUnit.</p>
+      <p>Demuestra dominio de los fundamentos que todo desarrollador Java debe manejar: POO, colecciones y genéricos, lambdas y Streams, y manejo robusto de excepciones. Valida tu capacidad para escribir código legible, eficiente y mantenible, aplicando principios de diseño y patrones básicos.
+          Incluye prácticas con JUnit para pruebas unitarias y una introducción a Maven/Gradle. Obtén un aval técnico que te prepara para integrarte a equipos que usan Java en entornos empresariales y servicios de misión crítica.</p>
+      <button class="btn" disabled>Pagar</button>
+      <button class="btn" disabled>Iniciar examen</button>
+    </div>
+
+    <div class="card">
+      <h3>Web Security (Próximamente)</h3>
+      <p>Disponible a partir del <strong>10/03/2026</strong>. OWASP Top 10 aplicado.</p>
+      <p>Fortalece tu perfil con competencias en seguridad de aplicaciones web aplicando el OWASP Top 10. Identifica y mitiga vulnerabilidades como XSS, Inyección (SQLi), CSRF, SSRF, exposición de datos, y quebrantamientos de autenticación y sesiones.
+          Aprende a implementar cabeceras seguras, validación/normalización de entradas, controles de acceso y CORS adecuado. Acredita habilidades prácticas para elevar el nivel de seguridad en proyectos reales y colaborar con equipos de desarrollo y AppSec.  </p>
+      <button class="btn" disabled>Pagar</button>
+      <button class="btn" disabled>Iniciar examen</button>
+    </div>
+  </div>
+</main>
+<footer id="appFooter"></footer>
+
+<script src="./js/api.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/exam.js"></script>
+<script>
+  document.getElementById("appHeader").innerHTML = buildHeader("certs");
+  document.getElementById("appFooter").innerHTML = buildFooter();
+  renderUserPill();
+
+  document.getElementById("btnPay").addEventListener("click", handlePay);
+</script>
+</body>
+</html>

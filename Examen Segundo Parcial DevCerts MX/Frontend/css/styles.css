@@ -1,0 +1,283 @@
+/* Variables de Color (Raíz) */
+:root {
+    --primary: #004aad; /* Azul principal para botones y títulos */
+    --bg: #f7f9fc; /* Color de fondo muy claro (simple) */
+    --text: #222; /* Color de texto oscuro */
+}
+
+/* Regla Universal: Asegura que el padding no afecte el ancho total */
+* { 
+    box-sizing: border-box; 
+}
+
+/* Estilos Base del Documento */
+body { 
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Encabezado y Pie de Página (Estructura) */
+header, 
+footer { 
+    background: #fff; 
+    border-bottom: 1px solid #e5e5e5; 
+}
+
+/* Contenedor Interior (Centra el contenido) */
+header .wrap, 
+footer .wrap { 
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px 20px; /* Un poco más de espacio vertical */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Navegación */
+nav a { 
+    margin: 0 15px; /* Espacio entre links */
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+nav a[disabled] { 
+    opacity: 0.5; /* Lo hace semitransparente */
+    pointer-events: none; /* Deshabilita clics */
+}
+
+/* Logo de la Marca */
+.brand { 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand img { 
+    height: 34px; 
+}
+
+/* Contenido Principal */
+main { 
+    max-width: 1100px;
+    margin: 30px auto; /* Centrado y espacio arriba */
+    padding: 0 20px;
+}
+
+h1 { 
+    color: var(--primary); 
+}
+
+/* Diseño de Múltiples Columnas (Grid) */
+.grid { 
+    display: grid;
+    /* Crea tantas columnas como quepan (mínimo 280px) */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 20px;
+}
+
+/* Estilo de Tarjetas o Paneles */
+.card { 
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px; /* Esquinas suaves */
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Sombra muy sutil */
+}
+
+/* Botones (Estilo de Acción) */
+.btn { 
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    /* Efecto simple al pasar el mouse (opcional, pero útil) */
+    transition: background 0.3s; 
+}
+
+.btn:hover {
+    background: #003a9d; /* Se oscurece ligeramente */
+}
+
+.btn[disabled] { 
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #aaa; 
+}
+
+/* Etiquetas o 'Tags' */
+.badge { 
+    display: inline-block;
+    background: #eef2ff;
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Pie de Página (Detalles Finales) */
+footer { 
+    border-top: 1px solid #e5e5e5; 
+    margin-top: 50px; 
+}
+
+.footer-note { 
+    font-size: 12px;
+    color: #666;
+}
+
+/* Sección Hero (La parte superior de la página de inicio) */
+.hero { 
+    display: grid;
+    /* Divide el espacio en dos columnas (1.2 más ancha que 1) */
+    grid-template-columns: 1.2fr 1fr; 
+    gap: 20px;
+    align-items: center;
+}
+
+.hero img { 
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* Espaciado de Secciones */
+.section { 
+    padding: 30px 0; 
+}
+
+/* Estilos para el Examen/Cuestionario */
+.quiz-card label { 
+    display: block;
+    margin: 8px 0; 
+}
+
+/* Etiqueta de Tiempo */
+.timer { 
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 1.1em;
+}
+
+/* Píldora de Usuario (Sesión activa) */
+.user-pill { 
+    font-size: 14px;
+    color: #444;
+}
+
+/* --------------------------------- */
+/* SECCIÓN: Estadísticas (stats) */
+/* --------------------------------- */
+.stats {
+    text-align: center;
+    padding: 50px 0;
+    background-color: #f7f9fc;
+}
+
+.stats h2 {
+    margin-bottom: 30px;
+    color: var(--primary);
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.stat-item {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 25px 20px;
+    width: 200px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+    display: block;
+    font-size: 3.0em;
+    font-weight: bold; /* Usamos 'bold' simple */
+    color: #4a4a4a;
+    margin-bottom: 2px;
+}
+
+.stat-label {
+    font-size: 0.95em;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+/* --------------------------------- */
+/* ESTILOS ESPECÍFICOS: NOSOTROS & LOGO */
+/* --------------------------------- */
+.intro-text {
+    font-size: 1.1em;
+    color: #555;
+    text-align: center;
+    max-width: 800px;
+    margin: 15px auto 40px auto;
+    line-height: 1.6;
+}
+
+.team-section {
+    text-align: center;
+}
+
+.logo-statement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.main-logo {
+    width: 150px; /* Tamaño del logo principal */
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.logo-statement p {
+    max-width: 600px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* Estilos de las fotos de perfil */
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Circulares */
+    object-fit: cover;
+    margin: 0 auto 15px auto;
+    display: block;
+    border: 3px solid var(--primary); 
+}
+
+.team-member {
+    text-align: center;
+}
+
+.team-member h3 {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.team-member .badge {
+    margin-bottom: 10px;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #ccc;
+    margin: 40px 0;
+}
